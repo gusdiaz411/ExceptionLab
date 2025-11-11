@@ -44,3 +44,8 @@ double calculateArea(double length, double width);
  * @throws std::invalid_argument if the radius is zero or negative.
  */
 double calculateCircleArea(double radius);
+
+/** Perimeter functions */
+double calculatePerimeter(double side);                // square
+double calculatePerimeter(double length, double width); // rectangle
+double calculateCirclePerimeter(double radius);         // circle

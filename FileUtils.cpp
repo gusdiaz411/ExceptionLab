@@ -27,25 +27,29 @@ using namespace std;
  * @param initialFilename The first filename to try.
  */
 void openFileForReading(ifstream& file, string initialFilename) {
-    try {
-        file.open(initialFilename);
-        if (!file.is_open()) {
-            throw FileOpenException("File could not be opened: " + initialFilename);
+    string filename = initialFilename;
+
+    while (true) {
+        try {
+            // Automatically add .txt if missing
+            if (filename.find(".txt") == string::npos) {
+                filename += ".txt";
+            }
+
+            file.open(filename);
+            if (!file.is_open()) {
+                throw FileOpenException("File could not be opened: " + filename);
+            }
+            cout << "File opened successfully: " << filename << endl;
+            break; // File opened, exit loop
         }
-        cout << "File opened successfully: " << initialFilename << endl;
-    }
-    catch (const FileOpenException& e) {
-        cerr << "Error: " << e.what() << endl;
-        string alternativeFilename;
-        cout << "Enter alternative filename: ";
-        cin.ignore(); // Clear leftover newline
-        getline(cin, alternativeFilename); // Read full line
-        file.open(alternativeFilename);
-        if (!file.is_open()) {
-            cerr << "Error: Failed to open alternative file. Exiting." << endl;
-            exit(1);
+        catch (const FileOpenException& e) {
+            cerr << "Error: " << e.what() << endl;
+            cout << "Enter alternative filename: ";
+            cin.ignore();
+            getline(cin, filename);
+            file.close(); // Close previous attempt
         }
-        cout << "Alternative file opened successfully: " << alternativeFilename << endl;
     }
 }
 

@@ -11,7 +11,6 @@
  */
 
 #pragma once
-
 #include <exception>
 #include <string>
 
@@ -22,21 +21,10 @@
 class FileOpenException : public std::exception {
 private:
     std::string msg;
-
 public:
-    /**
-     * @brief Constructor that takes a custom error message.
-     * @param message The error message.
-     */
     FileOpenException(const std::string& message) : msg(message) {}
-
-    /**
-     * @brief Returns the error message.
-     * @return A C-style string describing the error.
-     */
     virtual const char* what() const noexcept override;
 };
-
 
 /**
  * @class ParseException
@@ -45,17 +33,8 @@ public:
 class ParseException : public std::exception {
 private:
     std::string msg;
-
 public:
-    /**
-     * @brief Constructor that takes a custom error message.
-     * @param message The error message.
-     */
     ParseException(const std::string& message) : msg(message) {}
-
-    /**
-     * @brief Returns the error message.
-     * @return A C-style string describing the error.
-     */
     virtual const char* what() const noexcept override;
 };
+

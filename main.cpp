@@ -20,6 +20,7 @@
 #include "Exceptions.h"
 #include "FileUtils.h"
 
+
 using namespace std;
 
 
@@ -42,7 +43,6 @@ int main() {
 
     // TODO: Wrap the entire 'while' loop in a try...catch block for ParseException
     try {
-        // Read from the file one "word" at a time
         while (file >> shapeType) {
             lineNumber++;
             // TODO: Wrap each shape calculation in a nested try...catch for std::invalid_argument
@@ -50,23 +50,26 @@ int main() {
                 if (shapeType == "square") {
                     double side;
                     file >> side;
-                    // TODO: Wrap the call to calculateArea in a try...catch block
                     double area = calculateArea(side);
-                    cout << "Line " << lineNumber << ": Square Area: " << area << endl;
+                    double perimeter = calculatePerimeter(side);
+                    cout << "Line " << lineNumber << ": Square Area: " << area
+                         << ", Perimeter: " << perimeter << endl;
                 }
                 else if (shapeType == "rectangle") {
                     double length, width;
                     file >> length >> width;
-                    // TODO: Wrap the call to calculateArea in a try...catch block
                     double area = calculateArea(length, width);
-                    cout << "Line " << lineNumber << ": Rectangle Area: " << area << endl;
+                    double perimeter = calculatePerimeter(length, width);
+                    cout << "Line " << lineNumber << ": Rectangle Area: " << area
+                         << ", Perimeter: " << perimeter << endl;
                 }
                 else if (shapeType == "circle") {
                     double radius;
                     file >> radius;
-                    // TODO: Wrap the call to calculateCircleArea in a try...catch block
                     double area = calculateCircleArea(radius);
-                    cout << "Line " << lineNumber << ": Circle Area: " << area << endl;
+                    double perimeter = calculateCirclePerimeter(radius);
+                    cout << "Line " << lineNumber << ": Circle Area: " << area
+                         << ", Circumference: " << perimeter << endl;
                 }
                 else {
                     // TODO: Replace this 'cerr' with a throw ParseException
