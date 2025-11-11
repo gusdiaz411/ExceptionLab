@@ -1,5 +1,5 @@
 //
-// Created by Christopher Vaughn on 10/29/25.
+// Created by Gustavo Diaz on 11/10/25.
 //
 /**
  * @file GeometryUtils.h
@@ -8,9 +8,9 @@
  * This file contains the function declarations (prototypes) for an
  * overloaded 'calculateArea' function and a 'calculateCircleArea' function.
  *
- * @author [Your Name Here]
- * @date [Current Date]
- * @version 1.0
+* @author Gustavo Diaz
+ * @date 11/10/2025
+ * @version 2.0
  */
 //this is an alternative method of preventing multiple compile attempts on this file
 #pragma once

@@ -1,5 +1,5 @@
 //
-// Created by Christopher Vaughn on 10/29/25.
+// Created by Gustavo Diaz on 11/10/25.
 //
 
 #ifndef ERRORHANDLING_UTILITIES_H
@@ -9,9 +9,9 @@
  * @file FileUtils.h
  * @brief Declares utility functions for handling file operations.
  *
- * @author [Your Name Here]
- * @date [Current Date]
- * @version 1.0
+* @author Gustavo Diaz
+ * @date 11/10/2025
+ * @version 2.0
  */
 
 #pragma once

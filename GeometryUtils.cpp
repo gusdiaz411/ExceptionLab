@@ -1,68 +1,41 @@
-//
-// Created by Christopher Vaughn on 10/29/25.
-//
-/**
- * @file GeometryUtils.cpp
- * @brief Implements the geometry utility functions.
- *
- * This file contains the function definitions for calculating the areas
- * of squares, rectangles, and circles. It is responsible for
- * validating input and throwing exceptions on invalid data.
- *
- * @author [Your Name Here]
- * @date [Current Date]
- * @version 1.0
- */
-
 #include "GeometryUtils.h"
-#include <iostream>
-#include <stdexcept>    // For std::invalid_argument
-#include <string>       // For std::to_string
-
-using namespace std;
+#include <stdexcept>
+#include <string>
+#include <cmath> // For PI if needed
 
 /**
  * @brief Calculates the area of a square.
+ * @throws std::invalid_argument if side is <= 0
  */
-double calculateArea(double side) {
-    // STUDENT TODO: Replace this 'if' block with a
-    // 'throw std::invalid_argument' exception.
-    // Example: throw std::invalid_argument("Side cannot be zero or negative: " + std::to_string(side));
-    if (side <= 0) {
-        cerr << "Error: Invalid side for square: " << side << endl;
-        return 0; // Return 0 on error for now
-    }
 
+double calculateArea(double side) {
+    // TODO: Throw std::invalid_argument if side <= 0
+    if (side <= 0) {
+        throw std::invalid_argument("Side cannot be zero or negative: " + std::to_string(side));
+    }
     return side * side;
 }
 
 /**
- * @brief Calculates the area of a rectangle (Overloaded).
+ * @brief Calculates the area of a rectangle.
+ * @throws std::invalid_argument if length or width <= 0
  */
 double calculateArea(double length, double width) {
-    // STUDENT TODO: Replace this 'if' block with a
-    // 'throw std::invalid_argument' exception.
+    // TODO: Throw std::invalid_argument if length or width <= 0
     if (length <= 0 || width <= 0) {
-        cerr << "Error: Invalid dimensions for rectangle: "
-             << length << ", " << width << endl;
-        return 0; // Return 0 on error for now
+        throw std::invalid_argument("Length and width must be positive: " + std::to_string(length) + ", " + std::to_string(width));
     }
-
     return length * width;
 }
-
 /**
  * @brief Calculates the area of a circle.
+ * @throws std::invalid_argument if radius <= 0
  */
 double calculateCircleArea(double radius) {
-    // STUDENT TODO: Replace this 'if' block with a
-    // 'throw std::invalid_argument' exception.
+    // TODO: Throw std::invalid_argument if radius <= 0
     if (radius <= 0) {
-        cerr << "Error: Invalid radius for circle: " << radius << endl;
-        return 0; // Return 0 on error for now
+        throw std::invalid_argument("Radius cannot be zero or negative: " + std::to_string(radius));
     }
-
-    const double PI = 3.1415926535; // A more precise PI
+    const double PI = 3.1415926535;
     return PI * radius * radius;
 }
-

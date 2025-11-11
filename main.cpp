@@ -5,9 +5,9 @@
  * This program reads shape data from a file, validates it, and calculates
  * areas. It handles all file and data exceptions.
  *
- * @author [Your Name Here]
- * @date [Current Date]
- * @version 1.0
+ * @author Gustavo Diaz
+ * @date 11/10/2025
+ * @version 2.0
  */
 
 #include <iostream>
@@ -18,26 +18,14 @@
 
 #include "GeometryUtils.h"
 #include "Exceptions.h"
-#include "FileUtils.h"      // NEW: Include the file utility header
+#include "FileUtils.h"
 
 using namespace std;
 
-/**
- * @brief Main entry point for the ShapeFile Parser.
- *
- * This function contains all client logic. It handles:
- * 1. Prompting for an initial filename.
- * 2. Calling the file-opening utility.
- * 3. Reading the file line by line.
- * 4. Catching ParseException for unknown shape types.
- * 5. Catching std::invalid_argument for invalid shape dimensions.
- *
- * No other functions or classes should be defined in this file.
- */
-int main() {
-    // Set up clean console output for floating point numbers
-    cout << fixed << setprecision(2);
 
+
+int main() {
+    cout << fixed << setprecision(2);
     string filename;
     ifstream file;
     int lineNumber = 0;
@@ -45,66 +33,60 @@ int main() {
     // --- 1. File Opening Logic ---
     cout << "Enter filename: ";
     cin >> filename;
-
-    // Call the new utility function to handle the entire file-opening process.
-    // We pass 'file' by reference to be opened, and 'filename' by value.
+    // TODO: Call the new utility function to handle the entire file-opening process
     openFileForReading(file, filename);
-
 
     // --- 2. File Parsing Logic ---
     cout << "--- Processing Shapes ---" << endl;
     string shapeType;
 
-    // STUDENT TODO: Wrap the entire 'while' loop in a try...catch block
-    // that catches a ParseException.
-    
-    // Read from the file one "word" at a time
-    while (file >> shapeType) {
-        lineNumber++;
-
-        if (shapeType == "square") {
-            double side;
-            file >> side;
-            
-            // STUDENT TODO: Wrap the call to calculateArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateArea(side); // Call library function
-            cout << "Line " << lineNumber << ": Square Area: " << area << endl;
-
-        }
-        else if (shapeType == "rectangle") {
-            double length, width;
-            file >> length >> width;
-            
-            // STUDENT TODO: Wrap the call to calculateArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateArea(length, width); // Call overloaded library function
-            cout << "Line " << lineNumber << ": Rectangle Area: " << area << endl;
-        }
-        else if (shapeType == "circle") {
-            double radius;
-            file >> radius;
-
-            // STUDENT TODO: Wrap the call to calculateCircleArea in a 
-            // try...catch block to handle std::invalid_argument.
-            double area = calculateCircleArea(radius); // Call library function
-            cout << "Line " << lineNumber << ": Circle Area: " << area << endl;
-        }
-        else {
-            // STUDENT TODO: Replace this 'cerr' statement with a 
-            // 'throw ParseException("Unknown shape type: " + shapeType, lineNumber);'
-            cerr << "Line " << lineNumber << ": Error: Unknown shape type: " << shapeType << endl;
+    // TODO: Wrap the entire 'while' loop in a try...catch block for ParseException
+    try {
+        // Read from the file one "word" at a time
+        while (file >> shapeType) {
+            lineNumber++;
+            // TODO: Wrap each shape calculation in a nested try...catch for std::invalid_argument
+            try {
+                if (shapeType == "square") {
+                    double side;
+                    file >> side;
+                    // TODO: Wrap the call to calculateArea in a try...catch block
+                    double area = calculateArea(side);
+                    cout << "Line " << lineNumber << ": Square Area: " << area << endl;
+                }
+                else if (shapeType == "rectangle") {
+                    double length, width;
+                    file >> length >> width;
+                    // TODO: Wrap the call to calculateArea in a try...catch block
+                    double area = calculateArea(length, width);
+                    cout << "Line " << lineNumber << ": Rectangle Area: " << area << endl;
+                }
+                else if (shapeType == "circle") {
+                    double radius;
+                    file >> radius;
+                    // TODO: Wrap the call to calculateCircleArea in a try...catch block
+                    double area = calculateCircleArea(radius);
+                    cout << "Line " << lineNumber << ": Circle Area: " << area << endl;
+                }
+                else {
+                    // TODO: Replace this 'cerr' with a throw ParseException
+                    throw ParseException("Unknown shape type: " + shapeType);
+                }
+            }
+            catch (const invalid_argument& e) {
+                cerr << "Line " << lineNumber << ": Error: " << e.what() << endl;
+            }
         }
     }
-    
-    // The catch block for ParseException should go here.
-    // catch (const ParseException& e) { ... }
-
+    catch (const ParseException& e) { // TODO: Catch ParseException here
+        cerr << "Parse Error: " << e.what() << endl;
+    }
+    catch (const exception& e) { // TODO: General catch-all
+        cerr << "Unexpected Error: " << e.what() << endl;
+    }
 
     // --- 3. Cleanup ---
     cout << "--- Processing Complete ---" << endl;
     file.close();
-    
-    return 0; // Successful execution
+    return 0;
 }
-

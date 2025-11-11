@@ -5,9 +5,9 @@
  * This file provides the definitions for the constructors
  * and 'what()' methods for the custom exception classes.
  *
- * @author [Your Name Here]
- * @date [Current Date]
- * @version 1.0
+* @author Gustavo Diaz
+ * @date 11/10/2025
+ * @version 2.0
  */
 
 #include "Exceptions.h"
@@ -15,16 +15,12 @@
 /**
  * @brief Returns the error message for FileOpenException.
  */
+/** Returns the error message for FileOpenException */
 const char* FileOpenException::what() const noexcept {
-    // .c_str() returns a const char* representation of the std::string
     return msg.c_str();
 }
 
-/**
- * @brief Returns the error message for ParseException.
- */
+/** Returns the error message for ParseException */
 const char* ParseException::what() const noexcept {
-    // .c_str() returns a const char* representation of the std::string
     return msg.c_str();
 }
-
